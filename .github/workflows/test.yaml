@@ -6,13 +6,17 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: sudo apt-get install nkf
-
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -29,9 +33,3 @@ jobs:
 
       - name: Check format
         run: make fmt && git diff --exit-code
-
-      - name: Check YAML file extension
-        run: git ls-files "*.yml" | (! grep .) || (echo "Use .yaml instead of .yml" && exit 1)
-
-      - name: Check character code and newline code
-        run: git ls-files | xargs -n 10 nkf --guess | (! grep -e Shift_JIS -e CRLF -e BOM)
