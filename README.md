@@ -16,7 +16,7 @@ The card design is heavily inspired by [gh-card](https://github.com/nwtgck/gh-ca
 You can install github-card using [mise](https://mise.jdx.dev/).
 
 ```bash
-mise install ubi:koki-sato/github-card@latest
+mise install github:koki-sato/github-card@latest
 ```
 
 ### GitHub Releases

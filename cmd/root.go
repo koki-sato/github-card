@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/google/go-github/v64/github"
+	"github.com/google/go-github/v92/github"
 	"github.com/spf13/cobra"
 
 	"github.com/koki-sato/github-card/internal/card"
@@ -53,9 +53,13 @@ func run(cmd *cobra.Command, _ []string) error {
 	repo := strings.Split(flag.repo, "/")[1]
 
 	// Get GitHub repository information.
-	client := github.NewClient(nil)
-	if os.Getenv("GITHUB_TOKEN") != "" {
-		client = github.NewClient(nil).WithAuthToken(os.Getenv("GITHUB_TOKEN"))
+	var opts []github.ClientOptionsFunc
+	if token := os.Getenv("GITHUB_TOKEN"); token != "" {
+		opts = append(opts, github.WithAuthToken(token))
+	}
+	client, err := github.NewClient(opts...)
+	if err != nil {
+		return err
 	}
 	repository, _, err := client.Repositories.Get(ctx, owner, repo)
 	if err != nil {

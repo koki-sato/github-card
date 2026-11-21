@@ -7,7 +7,7 @@ import (
 	"text/template"
 
 	humanize "github.com/dustin/go-humanize"
-	"github.com/google/go-github/v64/github"
+	"github.com/google/go-github/v92/github"
 )
 
 //go:embed templates/card.svg
